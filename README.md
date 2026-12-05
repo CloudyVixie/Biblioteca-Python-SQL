@@ -1,57 +1,57 @@
-# Biblioteca em Python e SQL
+# Biblioteca Python SQL
 
-Programa de terminal para cadastrar, consultar e editar livros. Fiz o projeto para praticar Python, consultas SQL e operações de CRUD usando SQLite.
+Aplicação de terminal para cadastrar e gerenciar livros. O projeto utiliza Python e SQLite para praticar operações CRUD e consultas SQL.
 
 ## Funcionalidades
 
-- Cadastrar livros.
+- Cadastrar livros com título, gênero, ano e autor.
 - Consultar todos os registros.
-- Buscar livros pelo título.
-- Consultar livros por autor.
-- Atualizar informações de um livro.
+- Buscar um livro pelo título.
+- Listar livros de um autor.
+- Atualizar os dados de um livro.
 - Excluir registros.
 
-## Como instalar e executar
+## Tecnologias
 
-É necessário ter Python instalado. Instale a dependência usada para criar os menus do terminal:
+- Python
+- SQLite
+- InquirerPy
+
+O SQLite mantém os dados em um arquivo local. O InquirerPy fornece os menus interativos utilizados no terminal.
+
+## Como executar
+
+É necessário ter Python instalado. Na pasta do projeto, instale a dependência:
 
 ```bash
 pip install InquirerPy
 ```
 
-Depois, execute o programa na pasta do projeto:
+Execute o programa:
 
 ```bash
 python biblioteca.py
 ```
 
+O arquivo `biblioteca.db` é criado na pasta do projeto quando necessário.
+
 ## Como o código funciona
 
-O arquivo `biblioteca.py` usa `sqlite3` para executar comandos SQL e guardar os registros no banco local `biblioteca.db`. O módulo `os` ajuda a localizar o banco junto ao script, e o InquirerPy apresenta as opções de navegação no terminal.
+O módulo `sqlite3` estabelece a conexão com o banco e executa as instruções SQL. As funções de cadastro, consulta, atualização e exclusão manipulam os registros da tabela `livros`.
 
-A tabela `livros` guarda o identificador, título, gênero, ano e autor.
-
-| Campo | Tipo usado no código |
-| --- | --- |
-| `id_livro` | `INTEGER PRIMARY KEY` |
-| `titulo` | `VARCHAR(100)` |
-| `genero` | `VARCHAR(100)` |
-| `ano` | `VARCHAR(4)` |
-| `autor` | `VARCHAR(100)` |
+O módulo `os` é utilizado para localizar o banco junto ao arquivo Python, evitando que o caminho dependa da pasta atual do terminal.
 
 ## Arquivos
 
-- `biblioteca.py`: menus, consultas e operações com os livros.
-- `biblioteca.db`: banco SQLite utilizado pelo programa.
+- `biblioteca.py`: menus, consultas e operações CRUD.
+- `biblioteca.db`: banco de dados SQLite local, criado ou utilizado pelo programa.
 - `LICENSE`: licença do projeto.
 
 ## Referências
 
-- [Documentação do sqlite3](https://docs.python.org/3/library/sqlite3.html#tutorial)
+- [Documentação do sqlite3](https://docs.python.org/3/library/sqlite3.html)
 - [Documentação do InquirerPy](https://inquirerpy.readthedocs.io/en/latest/)
-- [Tutorial de SQL do W3Schools](https://www.w3schools.com/sql/default.asp)
-- [Documentação do módulo os](https://docs.python.org/3/library/os.html)
 
 ## Licença
 
-Este projeto está sob a licença MIT.
+Este projeto utiliza a licença MIT. Consulte o arquivo [LICENSE](LICENSE).
